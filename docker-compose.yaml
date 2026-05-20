@@ -1,0 +1,14 @@
+version: '3.0'
+
+services:
+  postgres:
+    image: postgres:17  # <-- CAMBIO CLAVE: Fijamos la versión 17
+    restart: always
+    environment:
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      POSTGRES_DB: ${SPRING_DATASOURCE_DEV}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
